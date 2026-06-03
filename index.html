@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林冠佑 - 維基百科，自由的百科全書</title>
+    <style>
+        /* 基礎維基百科風格設定 */
+        body {
+            font-family: sans-serif;
+            background-color: #f6f6f6;
+            margin: 0;
+            padding: 0;
+            color: #202122;
+        }
+        
+        /* 頁面主要內容區塊 */
+        #content {
+            margin-left: 11em;
+            padding: 1.25em 1.5em 1.5em 1.5em;
+            background-color: #ffffff;
+            border: 1px solid #a7d7f9;
+            border-right: none;
+            border-top: none;
+            min-height: 100vh;
+        }
+
+        /* 標題設定 */
+        h1, h2, h3, h4, h5, h6 {
+            color: #000;
+            font-family: 'Linux Libertine', Georgia, Times, serif;
+            line-height: 1.3;
+            margin-bottom: 0.25em;
+            padding: 0;
+            font-weight: normal;
+        }
+        h1 {
+            font-size: 1.8em;
+            border-bottom: 1px solid #a2a9b1;
+            padding-bottom: 0.25em;
+        }
+        h2 {
+            font-size: 1.5em;
+            border-bottom: 1px solid #a2a9b1;
+            margin-top: 1em;
+            padding-bottom: 0.2em;
+        }
+        h3 {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 1em;
+        }
+
+        /* 超連結樣式 */
+        a {
+            text-decoration: none;
+            color: #0645ad;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* 右側資訊框 (Infobox) */
+        .infobox {
+            border: 1px solid #a2a9b1;
+            background-color: #f8f9fa;
+            color: #202122;
+            margin: 0.5em 0 0.5em 1em;
+            padding: 0.2em;
+            float: right;
+            clear: right;
+            font-size: 88%;
+            line-height: 1.5em;
+            width: 22em;
+            border-collapse: collapse;
+        }
+        .infobox th, .infobox td {
+            vertical-align: top;
+            padding: 0.4em;
+        }
+        .infobox th {
+            text-align: left;
+        }
+        .infobox .infobox-title {
+            text-align: center;
+            font-size: 125%;
+            font-weight: bold;
+            background-color: #eaecf0;
+            padding: 0.4em;
+        }
+        .infobox .infobox-image {
+            text-align: center;
+            padding: 0.5em 0;
+        }
+        .infobox .infobox-image img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* 目錄 (TOC) */
+        .toc {
+            border: 1px solid #a2a9b1;
+            background-color: #f8f9fa;
+            padding: 10px 15px 10px 10px;
+            display: inline-block;
+            font-size: 95%;
+            margin-top: 1em;
+        }
+        .toc-title {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .toc ul {
+            list-style-type: none;
+            padding-left: 1.5em;
+            margin: 0;
+        }
+        .toc li {
+            margin-bottom: 0.2em;
+        }
+
+        /* 段落與清單設定 */
+        p {
+            margin: 0.5em 0;
+            line-height: 1.6;
+        }
+        ul {
+            line-height: 1.6;
+            margin: 0.3em 0 0 1.6em;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 0.3em;
+        }
+
+        /* 標題旁的 [編輯] 按鈕 */
+        .editsection {
+            font-size: small;
+            font-weight: normal;
+            margin-left: 1em;
+            color: #0645ad;
+            font-family: sans-serif;
+            user-select: none;
+        }
+
+        /* 右側浮動縮圖 (Thumb) */
+        .thumb {
+            float: right;
+            margin: 0.5em 0 1.3em 1.4em;
+            background-color: #f8f9fa;
+            border: 1px solid #c8ccd1;
+            padding: 3px;
+            text-align: center;
+            font-size: 94%;
+            width: 250px;
+        }
+        .thumb img {
+            max-width: 100%;
+            border: 1px solid #c8ccd1;
+        }
+
+        /* 左側邊欄設定 */
+        #mw-panel {
+            position: absolute;
+            top: 0;
+            width: 10em;
+            left: 0;
+            font-size: 0.75em;
+        }
+        #p-logo {
+            text-align: center;
+            margin-top: 1em;
+            margin-bottom: 1em;
+        }
+        #p-logo img {
+            width: 135px;
+            height: 135px;
+        }
+        .portal {
+            margin: 0 0.6em 1em 0.7em;
+            padding: 0;
+        }
+        .portal h3 {
+            font-size: 1.25em;
+            font-weight: normal;
+            color: #4d4d4d;
+            margin: 0 0 0.2em 0.6em;
+            padding: 0;
+            border: none;
+            font-family: sans-serif;
+        }
+        .portal ul {
+            list-style-type: none;
+            padding-left: 0.5em;
+            margin-top: 0;
+        }
+        .portal ul li {
+            margin-bottom: 0.2em;
+        }
+
+        /* 頂部導覽列 (閱讀/編輯/檢視歷史) */
+        #p-personal {
+            position: absolute;
+            top: 0;
+            right: 0;
+            margin: 0.5em 1em;
+            font-size: 0.85em;
+        }
+        #p-personal ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 1em;
+        }
+        
+        /* 清除浮動 */
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+    </style>
+</head>
+<body>
+    <!-- 左側維基百科導覽列 -->
+    <div id="mw-panel">
+        <div id="p-logo" role="banner">
+            <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Wikipedia-logo-v2.svg/135px-Wikipedia-logo-v2.svg.png" alt="Wikipedia Logo"></a>
+        </div>
+        <div class="portal">
+            <h3>導覽</h3>
+            <ul>
+                <li><a href="#">首頁</a></li>
+                <li><a href="https://www.instagram.com/jkid_yo/" target="_blank">社群入口</a></li>
+                <li><a href="#">近期變更</a></li>
+                <li><a href="#">隨機頁面</a></li>
+                <li><a href="#">說明</a></li>
+                <li><a href="#">捐款</a></li>
+            </ul>
+        </div>
+        <div class="portal">
+            <h3>工具</h3>
+            <ul>
+                <li><a href="#">連結至此的頁面</a></li>
+                <li><a href="#">相關變更</a></li>
+                <li><a href="#">上傳檔案</a></li>
+                <li><a href="#">特殊頁面</a></li>
+                <li><a href="#">可列印版</a></li>
+                <li><a href="#">永久連結</a></li>
+                <li><a href="#">頁面資訊</a></li>
+                <li><a href="#">引用此頁面</a></li>
+            </ul>
+        </div>
+        <div class="portal">
+            <h3>其他語言</h3>
+            <ul>
+                <li><a href="#">English（據說多益765）</a></li>
+                <li><a href="#">日本語（林冠佑不會）</a></li>
+                <li><a href="#">Español（只會講一些不入流的話）</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 頂部導覽列 -->
+    <div id="p-personal">
+        <ul>
+            <li><a href="#">閱讀</a></li>
+            <li><a href="#">編輯</a></li>
+            <li><a href="#">檢視歷史</a></li>
+        </ul>
+    </div>
+
+    <!-- 頁面主要內容 -->
+    <div id="content" class="clearfix">
+        <h1>林冠佑</h1>
+        
+        <!-- 右側人物資訊框 -->
+        <table class="infobox vcard">
+            <tr><th colspan="2" class="infobox-title">林冠佑</th></tr>
+            <tr><td colspan="2" class="infobox-image"><img src="https://i.postimg.cc/XqHfvs38/temp-Imaged2s-De-X.avif" alt="林冠佑照片"></td></tr>
+            <tr><th colspan="2" style="background-color:#eaecf0;text-align:center;padding:0.3em;font-weight:bold;">個人資訊</th></tr>
+            <tr><th scope="row">身高</th><td>號稱</td></tr>
+            <tr><th scope="row">體重</th><td>0.1公噸</td></tr>
+        </table>
+        
+        <p><b>林冠佑</b>（英語：<b>Kendrick Lin</b>，2004年9月17日—），是一位普通的臺灣學生。他在臺灣就學超過12年。</p>
+
+        <!-- 目錄結構 -->
+        <div id="toc" class="toc">
+            <div class="toc-title">目錄</div>
+            <ul>
+                <li><a href="#生平">1 生平</a>
+                    <ul>
+                        <li><a href="#就學歷程">1.1 就學歷程</a></li>
+                    </ul>
+                </li>
+                <li><a href="#高中幹介">2 高中幹介</a></li>
+                <li><a href="#大學生活">3 大學生活</a></li>
+                <li><a href="#榮譽事蹟">4 榮譽事蹟</a></li>
+                <li><a href="#個人生活">5 個人生活</a></li>
+                <li><a href="#參考文獻">6 參考文獻</a></li>
+            </ul>
+        </div>
+
+        <!-- 條目正文開始 -->
+        <h2 id="生平">生平<span class="editsection">[<a href="#">編輯</a>]</span></h2>
+        <p>2004年9月17日，林冠佑出生於臺灣<a href="https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8C%97%E7%B8%A3" target="_blank">臺北縣</a>(現:新北市)。他在國立臺灣<a href="https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%B8%AB%E7%AF%84%E5%A4%A7%E5%AD%B8" target="_blank">師範大學</a>東亞學系尚未獲得學士學位。</p>
+
+        <h3 id="就學歷程">就學歷程<span class="editsection">[<a href="#">編輯</a>]</span></h3>
+        <ul>
+            <li>2011年，進入<a href="https://zh.wikipedia.org/wiki/%E6%96%B0%E5%8C%97%E5%B8%82%E4%B8%AD%E5%92%8C%E5%8D%80%E4%B8%AD%E5%92%8C%E5%9C%8B%E6%B0%91%E5%B0%8F%E5%AD%B8" target="_blank">中和國小</a>就讀，於2017年順利畢業。</li>
+            <li>2017年，進入<a href="https://zh.wikipedia.org/wiki/%E6%96%B0%E5%8C%97%E5%B8%82%E7%AB%8B%E9%8C%A6%E5%92%8C%E9%AB%98%E7%B4%9A%E4%B8%AD%E5%AD%B8" target="_blank">錦和高級中學</a>附設國中部就讀，於2020年參與109年國中教育會考，總分27.6分，據稱原計畫報考<a href="https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8C%97%E5%B8%82%E7%AB%8B%E5%92%8C%E5%B9%B3%E9%AB%98%E7%B4%9A%E4%B8%AD%E5%AD%B8" target="_blank">和平高中</a>，本人聲稱：「我能上<a href="https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8C%97%E5%B8%82%E7%AB%8B%E5%92%8C%E5%B9%B3%E9%AB%98%E7%B4%9A%E4%B8%AD%E5%AD%B8" target="_blank">和平高中</a>但我不想去」、「是<a href="https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8C%97%E5%B8%82%E7%AB%8B%E5%92%8C%E5%B9%B3%E9%AB%98%E7%B4%9A%E4%B8%AD%E5%AD%B8" target="_blank">和平高中</a>不要我」等語，後選擇就讀中和高中。</li>
+            <li>2020年起就讀中和高級中學，期間加入「<a href="https://zh.wikipedia.org/wiki/%E5%98%BB%E5%93%88" target="_blank">嘻哈</a>研究社」，高三那年學測（不）意外落榜，未成功申請上學校（本人表示：落榜的是一階不是學測），最終於112年分科測驗錄取國立臺灣<a href="https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%B8%AB%E7%AF%84%E5%A4%A7%E5%AD%B8" target="_blank">師範大學</a>東亞學系。</li>
+            <li>2023年，正式進入國立臺灣<a href="https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%B8%AB%E7%AF%84%E5%A4%A7%E5%AD%B8" target="_blank">師範大學</a>就讀。</li>
+        </ul>
+
+        <h2 id="高中幹介">高中幹介<span class="editsection">[<a href="#">編輯</a>]</span></h2>
+        <ul>
+            <li><b>#要不要我教你音樂？</b><br>因為冠佑是嘻研社的一員 第一堂音樂課的時候 他突然冒出一句：老師要不要我教你音樂？ 直接嚇瘋全場 希望他音樂不會被當掉😢</li>
+            <li><b>#假<a href="https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%A4%A7%E5%AD%B8" target="_blank">台大</a>人</b><br>我們冠佑三不五時就會跑到<a href="https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%A4%A7%E5%AD%B8" target="_blank">台大</a>玩 有時候會在椰林大道上騎車或者去餐廳吃學餐 甚至會跑到籃球場去跟<a href="https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%A4%A7%E5%AD%B8" target="_blank">台大</a>生們打球 順便認識不同系的學生 不知道的人真的會以為他是<a href="https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%A4%A7%E5%AD%B8" target="_blank">台大</a>的學生呢！ （編按：現在是<a href="https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%B8%AB%E7%AF%84%E5%A4%A7%E5%AD%B8" target="_blank">師大</a>生）</li>
+            <li><b>#綽號王</b><br>從國中開始就被取了一堆綽號 像是<a href="https://zh.wikipedia.org/wiki/%E8%9F%BE%E8%9蜍" target="_blank">蟾蜍</a>、<a href="https://zh.wikipedia.org/wiki/%E9%9D%92%E8%9B%99" target="_blank">青蛙</a>、<a href="https://zh.wikipedia.org/wiki/%E5%8D%B0%E5%B0%BC" target="_blank">印尼</a>人、鳥哥、滑水道、翹臀…這些有的沒的 真的不知道這麼綽號是怎麼來的😵（編按：現在成為東亞雙熊）</li>
+            <li><b>#巨大兒童</b><br>別看冠佑人高馬大的，其實他的心智還是跟小學生一樣，腦袋總是想著一堆超幼稚的事，明明已經17歲了但還是會做超多跟他的外表看起來完全相反的蠢事。（編按：現在20歲了還沒有長進）</li>
+            <li><b>#偽<a href="https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%A4%A7%E5%AB%B8" target="_blank">台大</a>陽光少年</b><br>冠佑他常常無聊的時候會去到<a href="https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%A4%A7%E5%AD%B8" target="_blank">台大</a>校園走走，ig限動經常有<a href="https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%A4%A7%E5%AD%B8" target="_blank">台大</a>校園的影子。</li>
+            <li><b>#兩個幹介就是爽</b><br>他不只是<a href="https://zh.wikipedia.org/wiki/%E5%98%BB%E5%93%88" target="_blank">嘻</a>研社員，還是春暉的機(間)動(碟)，一次擁有兩個幹介真是爽der 不要不要的</li>
+            <li><b>#<a href="https://zh.wikipedia.org/wiki/%E5%8D%B0%E5%B0%BC" target="_blank">印尼</a>同胞</b><br>一臉台灣人模樣的冠佑，其實是來自<a href="https://zh.wikipedia.org/wiki/%E5%8D%B0%E5%B0%BC" target="_blank">印尼</a>的小少年，有什麼<a href="https://zh.wikipedia.org/wiki/%E5%8D%B0%E5%B0%BC" target="_blank">印尼</a>的問題，他都可以幫你一一解答，有需求者歡迎私訊IG</li>
+            <li><b>#4類醫學仔</b><br>一臉玩世不恭，不像是會讀書樣子的冠佑是四類醫學仔，壓力最大的那種，期待明年的<a href="https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%A4%A7%E5%AD%B8" target="_blank">台大</a>醫科榜單可以看到林冠佑的大名（編按：他數學不好，所以淪落來<a href="https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%B8%AB%E7%AF%84%E5%A4%A7%E5%AD%B8" target="_blank">師大</a>，呵呵）</li>
+            <li><b>#空有身材運動真的菜</b><br>你看著他的身材，一定會覺得他是運動健將，但可惜，他的運動才能堪稱為0，知道下次運動會比賽不能找誰了吧（編按：他是隻旱鴨子）</li>
+            <li><b>#收藏家</b><br>冠佑從小就喜歡收藏很多有的沒的，只要一有興趣就直接開買，他自己也不知道到底買了多少東西回家，只知道自己的生存空間越來越小，他說光是他房間裡的模型跟球衣就至少花了幾個萬字（編按：上大學後，他依舊很愛收藏小東西，徽章、制服、臂章、小車、公仔、夾娃娃等，常常聽到他說要去蝦皮取貨）</li>
+            <li><b>#警察</b><br>冠佑從小時候就很嚮往當警消，現在甚至還放話說如果他沒有國立大學念就準備去考警察（看來在警察局看到他的日子不遠了XD）不過看他的外表應該會以為他是被抓進去的吧</li>
+            <li><b>#<a href="https://zh.wikipedia.org/wiki/8%2B9" target="_blank">8+9</a></b><br>看到他應該會以為他是<a href="https://zh.wikipedia.org/wiki/8%2B9" target="_blank">8+9</a>吧！對，他真的有夠像流氓的，但是本人其實對其他人都很好，不過他的嘴是真的超賤，認識他的人大部分都被他嘴過，尤其你講的話惹到他，不管你是老師還是誰十之八九都會被他回嗆（編按：我們現在可是冒著生命危險在幫他建立這個網頁）</li>
+        </ul>
+
+        <h2 id="大學生活">大學生活<span class="editsection">[<a href="#">編輯</a>]</span></h2>
+        <ul>
+            <li>2023年11月10日，參加導師利總舉辦的導生聚，搭乘海盜船時面部表露出極度不適感，下船後身體極為不適，他的損友們再也不敢叫他玩遊樂設施。</li>
+            <li>於112學年度第一學期修習日文課，期末成績不甚理想，據傳考試分數僅9分（滿分為100）。</li>
+            <li>2023年12月2日，參加耶誕晚會，晚間活動期間曾遭遇警察臨檢，但他身為最可疑的人物卻未被臨檢，驚呆了在場所有人。</li>
+            <li>2024年3月14日，接受媒體訪問，首度於電視節目中閃亮出道。</li>
+            <li>2024年4月19日，參加東亞之夜林冠佑身兼多職，同時是主持股、戲劇股、音樂股股員，並在籌備過程中發表金句：「哇靠，是狗狗耶！狗狗掰掰！」等，也因此與三角錐結下了令人不解的緣分。</li>
+            <li>2024年6月25日，參加系上前往移民署之參訪活動，因忘帶身分證途中折返取件，以最快速度歸來，仍是看到遊覽車離去的背影，因此他自行搭乘機場捷運前往機場，花費160元，千鈞一髮之際趕上行程，成功取回保證金200元新台幣。（編按：他只拿回40塊，這故事告訴我們除了準時也要記得帶東西喔！）</li>
+            <li>2024年10月，退選林教授之「中共對亞洲政策」課程，使同班同學W先生孤身一人面對授課教師。</li>
+            <li>2024年12月，耶誕晚會跳王心凌的〈愛你〉，讓人眼睛為之一亮，可惜損友們無法到場支持。</li>
+        </ul>
+
+        <h2 id="榮譽事蹟">榮譽事蹟<span class="editsection">[<a href="#">編輯</a>]</span></h2>
+        <ul>
+            <li>2024年：參加羽球系際盃，團隊獲得第4名殊榮（編按：當時有4隊參加比賽）</li>
+            <li>2025年：<a href="https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%B8%AB%E7%AF%84%E5%A4%A7%E5%AD%B8" target="_blank">師大</a>社會實踐獎（尚未獲獎）</li>
+        </ul>
+
+        <h2 id="個人生活">個人生活<span class="editsection">[<a href="#">編輯</a>]</span></h2>
+        
+        <!-- 右側浮動生活照 -->
+        <div class="thumb">
+            <img src="https://i.postimg.cc/D0Zf7gxn/temp-Imagej0-LXTJ.avif" alt="林冠佑生活照">
+            <div style="padding: 5px; font-size: 0.9em; text-align: left;">林冠佑的生活照</div>
+        </div>
+
+        <ul>
+            <li><b>拖延症：</b>他患有嚴重的拖延症，通常遲到30分鐘是很早到，1個小時是常態，因此損友們對於他遲到一點都不意外，偶有幾次他提早到讓友人瞠目結舌。</li>
+            <li><b>暈船：</b>多次於社群平台聲稱有暈船對象，但因風格特殊與表述曖昧，曾引起他人對其性向的揣測。其本人亦曾多次澄清，惟澄清結果常引發更多討論。</li>
+        </ul>
+        
+        <div style="clear: both;"></div>
+
+        <h2 id="參考文獻">參考文獻<span class="editsection">[<a href="#">編輯</a>]</span></h2>
+        <ul>
+            <!-- 參考文獻目前為空，保留列表框架以備擴充 -->
+        </ul>
+    </div>
+</body>
+</html>
